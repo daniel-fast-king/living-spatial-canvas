@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep study screens as TanStack leaf routes under the shared app shell; this preserves navigation and per-screen metadata.
+- Mount the Three.js scene lazily after hydration, using CSS palette tokens and refs for per-frame motion; this keeps browser rendering out of SSR and avoids frame-by-frame React updates.
+- Keep sample practice data and scoring in a pure module; this makes frontend sample rules independently testable without pretending to be university course content.

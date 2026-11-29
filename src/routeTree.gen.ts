@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppExamsRouteImport } from './routes/_app/exams'
 import { Route as AppHomeRouteImport } from './routes/_app/home'
+import { Route as AppLibraryRouteImport } from './routes/_app/library'
+import { Route as AppMeRouteImport } from './routes/_app/me'
+import { Route as AppRankRouteImport } from './routes/_app/rank'
+import { Route as AppTestRouteImport } from './routes/_app/test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,32 +27,81 @@ const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppExamsRoute = AppExamsRouteImport.update({
+  id: '/exams',
+  path: '/exams',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppHomeRoute = AppHomeRouteImport.update({
   id: '/home',
   path: '/home',
   getParentRoute: () => AppRoute,
 } as any)
+const AppLibraryRoute = AppLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMeRoute = AppMeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRankRoute = AppRankRouteImport.update({
+  id: '/rank',
+  path: '/rank',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTestRoute = AppTestRouteImport.update({
+  id: '/test',
+  path: '/test',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/exams': typeof AppExamsRoute
   '/home': typeof AppHomeRoute
+  '/library': typeof AppLibraryRoute
+  '/me': typeof AppMeRoute
+  '/rank': typeof AppRankRoute
+  '/test': typeof AppTestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/exams': typeof AppExamsRoute
   '/home': typeof AppHomeRoute
+  '/library': typeof AppLibraryRoute
+  '/me': typeof AppMeRoute
+  '/rank': typeof AppRankRoute
+  '/test': typeof AppTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
+  '/_app/exams': typeof AppExamsRoute
   '/_app/home': typeof AppHomeRoute
+  '/_app/library': typeof AppLibraryRoute
+  '/_app/me': typeof AppMeRoute
+  '/_app/rank': typeof AppRankRoute
+  '/_app/test': typeof AppTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/home'
+  fullPaths: '/' | '/exams' | '/home' | '/library' | '/me' | '/rank' | '/test'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/home'
-  id: '__root__' | '/' | '/_app' | '/_app/home'
+  to: '/' | '/exams' | '/home' | '/library' | '/me' | '/rank' | '/test'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_app/exams'
+    | '/_app/home'
+    | '/_app/library'
+    | '/_app/me'
+    | '/_app/rank'
+    | '/_app/test'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -71,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/exams': {
+      id: '/_app/exams'
+      path: '/exams'
+      fullPath: '/exams'
+      preLoaderRoute: typeof AppExamsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/home': {
       id: '/_app/home'
       path: '/home'
@@ -78,15 +139,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHomeRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/library': {
+      id: '/_app/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof AppLibraryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/me': {
+      id: '/_app/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof AppMeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rank': {
+      id: '/_app/rank'
+      path: '/rank'
+      fullPath: '/rank'
+      preLoaderRoute: typeof AppRankRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/test': {
+      id: '/_app/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof AppTestRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppExamsRoute: typeof AppExamsRoute
   AppHomeRoute: typeof AppHomeRoute
+  AppLibraryRoute: typeof AppLibraryRoute
+  AppMeRoute: typeof AppMeRoute
+  AppRankRoute: typeof AppRankRoute
+  AppTestRoute: typeof AppTestRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppExamsRoute: AppExamsRoute,
   AppHomeRoute: AppHomeRoute,
+  AppLibraryRoute: AppLibraryRoute,
+  AppMeRoute: AppMeRoute,
+  AppRankRoute: AppRankRoute,
+  AppTestRoute: AppTestRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

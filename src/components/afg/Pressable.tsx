@@ -54,7 +54,7 @@ export function Pressable({ children, className, onPress, tilt = true, ariaLabel
       onClick={() => setTimeout(() => onPress?.(), 140)}
       whileTap={reduce ? {} : { scale: 0.96 }}
       transition={{ duration: 0.15 }}
-      style={tilt && !reduce ? { rotateX, rotateY, transformPerspective: 700 } : undefined}
+      style={tilt && !reduce ? { rotateX, rotateY, transformPerspective: 700 } : {}}
       className={cn("relative isolate overflow-hidden text-left outline-hidden focus-visible:ring-3 focus-visible:ring-ring", className)}
     >
       {children}
